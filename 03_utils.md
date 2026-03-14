@@ -223,10 +223,10 @@ It is responsible for:
 
 ### Environment Variables
 This module requires the following variables to be defined in `.env`:
-| Variable      | Required | Description                              |
-| ------------- | -------- | ---------------------------------------- |
-| `PRIVATE_KEY` |   Yes    | RSA private key used to sign JWT tokens  |
-| `PUBLIC_KEY`  |   Yes    | RSA public key used to verify JWT tokens |
+| Variable           | Required | Description                              |
+| ------------------ | -------- | ---------------------------------------- |
+| `PRIVATE_KEY_PATH` |   Yes    | Path to the RSA private key file (.pem)  |
+| `PUBLIC_KEY_PATH`  |   Yes    | Path to the RSA public key file (.pem)   |
 
 > [!WARNING]
 > If either key is missing, the application will fail on startup.
@@ -241,8 +241,10 @@ jwt_manager = JWTManager()
 
 _Behavior_
 - Loads environment variables
-- Validates the presence of cryptographic keys
-- Raises ValueError if keys are missing
+- Validates the presence of cryptographic key paths
+- Raises ValueError if paths are missing
+- Opens and reads the key files from the specified paths
+- Raises ValueError if key files cannot be read
 
 #### Methods
 ```py

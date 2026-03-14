@@ -98,10 +98,11 @@ manager.user_table
 
 | Column   | Type    | Constraints | Description                |
 | -------- | ------- | ----------- | -------------------------- |
-| id       | INTEGER | PRIMARY KEY | Unique user identifier     |
-| name     | VARCHAR | NOT NULL    | User's full name           |
-| password | VARCHAR | NOT NULL    | Hashed password            |
-| role     | VARCHAR | NOT NULL    | User role: 'user', 'admin' |
+| id       | INTEGER | PRIMARY KEY    | Unique user identifier     |
+| name     | VARCHAR | NOT NULL       | User's full name           |
+| email    | VARCHAR | UNIQUE, NOT NULL| User's email               |
+| password | VARCHAR | NOT NULL       | Hashed password            |
+| role     | VARCHAR | NOT NULL       | User role: 'user', 'admin' |
 
 ##### Business Rules:
 
@@ -120,6 +121,9 @@ manager.user_table
 | id     | INTEGER | PRIMARY KEY                   | Unique product identifier         |
 | sku    | VARCHAR | UNIQUE, NOT NULL              | Stock Keeping Unit (product code) |
 | name   | VARCHAR | NOT NULL                      | Product name                      |
+| description| VARCHAR | NOT NULL                  | Product description               |
+| image  | VARCHAR | NOT NULL                      | Product image URL or path         |
+| category| VARCHAR | NOT NULL                     | Product category                  |
 | price  | INTEGER | NOT NULL, CHECK (price > 0)   | Product price in cents            |
 | amount | INTEGER | NOT NULL, CHECK (amount >= 0) | Available stock quantity          |
 
@@ -276,7 +280,7 @@ Purpose: Manages product catalog and inventory operations.
 ##### _Methods_
 
 ```python
-insert_data(sku, name, price, amount)
+insert_data(sku, name, description, image, category, price, amount)
 ```
 
 Creates a new product in the catalog.
@@ -284,6 +288,9 @@ Parameters:
 
 - `sku` (str): Unique product code
 - `name` (str): Product name
+- `description` (str): Product description
+- `image` (str): Product image
+- `category` (str): Product category
 - `price` (int): Price in cents (e.g., 1999 for $19.99)
 - `amount` (int): Initial stock quantity
 
@@ -308,6 +315,9 @@ pm = DbProductManager(tm)
 product_id = pm.insert_data(
     sku="LAPTOP-001",
     name="Gaming Laptop",
+    description="High-performance gaming laptop",
+    image="laptop.png",
+    category="Electronics",
     price=149999,  # $1,499.99
     amount=50,
 )
@@ -317,15 +327,18 @@ product_id = pm.insert_data(
 ---
 
 ```python
-get_data(id_product, sku, name, price, amount)
+get_data(id_product, sku, name, description, image, category, price, amount)
 ```
 
 Retrieves product details by the prams below.
 Parameters:
 
-- `id`: (int | None = None), Unique product id
+- `id_product`: (int | None = None), Unique product id
 - `sku`: (str | None = None), Unique product code
 - `name`: (str | None = None), Product name
+- `description`: (str | None = None), Product description
+- `image`: (str | None = None), Product image
+- `category`: (str | None = None), Product category
 - `price`: (int | None = None), Price in cents (e.g., 1999 for $19.99)
 - `amount`: (int | None = None), Initial stock quantity
 
@@ -340,9 +353,11 @@ products = pm.get_data()
 #     'id': 123,
 #     'sku': 'LAPTOP-001',
 #     'name': 'Gaming Laptop',
+#     'description': 'High-performance gaming laptop',
+#     'image': 'laptop.png',
+#     'category': 'Electronics',
 #     'price': 149999,
-#     'amount': 50,
-#     'description': 'High-performance gaming laptop'
+#     'amount': 50
 # }
 
 #Get products filter by price
@@ -353,7 +368,7 @@ products = pm.get_data(price=100099)
 ---
 
 ```python
-update_data(id_product, sku, name, price, amount)
+update_data(id_product, sku, name, description, image, category, price, amount)
 ```
 
 Updates product atributes below.
@@ -363,6 +378,9 @@ Parameters:
 - `id_product`: (int), Unique product id
 - `sku`: (str | None = None), Unique product code
 - `name`: (str | None = None), Product name
+- `description`: (str | None = None), Product description
+- `image`: (str | None = None), Product image
+- `category`: (str | None = None), Product category
 - `price`: (int | None = None), Price in cents (e.g., 1999 for $19.99)
 - `amount`: (int | None = None), Initial stock quantity
 

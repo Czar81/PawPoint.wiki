@@ -79,6 +79,9 @@ _JSON Parameters_
 | ------ | ------- | -------- | ------------------------------- |
 | sku | string | Yes | Unique product identifier (SKU) |
 | name | string | Yes | Product name |
+| description | string | Yes | Product description |
+| image | string | Yes | Product image URL or path |
+| category | string | Yes | Product category |
 | price | integer | Yes | Product price |
 | amount | integer | Yes | Available stock |
 
@@ -101,6 +104,9 @@ Content-Type: application/json
 json = {
   "sku": "PROD-001",
   "name": "Wireless Mouse",
+  "description": "A high-quality wireless mouse",
+  "image": "mouse.png",
+  "category": "Electronics",
   "price": 2599, # for $25.99
   "amount": 100
 }
@@ -139,6 +145,9 @@ JSON Parameters\_
 | id_product | integer | No | Unique product ID |
 | sku | string | No | Product SKU |
 | name | string | No | Product name |
+| description | string | No | Product description |
+| image | string | No | Product image |
+| category | string | No | Product category |
 | price | integer | No | Product price |
 | amount | integer | No | Product stock |
 
@@ -234,6 +243,9 @@ _JSON Parameters_
 | ------ | ------- | -------- | ------------------------------- |
 | sku | string | No | Unique product identifier (SKU) |
 | name | string | No | Product name |
+| description | string | No | Product description |
+| image | string | No | Product image |
+| category | string | No | Product category |
 | price | integer | No | Product price |
 | amount | integer | No | Available stock |
 
@@ -992,7 +1004,7 @@ _Response Example_
 #### Endpoints
 
 ```bash
-POST /user/register
+POST /register
 ```
 
 Register a new user.
@@ -1009,8 +1021,9 @@ _Header Parameters_
 _Body Parameters_
 | Name | Type | Required | Description |
 | -------- | ------ | -------- | ------------- |
-| username | string | Yes | User username |
-| password | string | Yes | User password |
+| name | string | Yes | User's full name |
+| email | string | Yes | User's email |
+| password | string | Yes | User's password |
 
 ---
 
@@ -1018,8 +1031,9 @@ _Example Request_
 
 ```bash
 POST /register
-JSON={
-  "username": "john_doe",
+json={
+  "name": "John Doe",
+  "email": "john@example.com",
   "password": "StrongPassword123"
 }
 ```
@@ -1037,7 +1051,7 @@ Response Example
 ---
 
 ```bash
-POST /user/login
+POST /login
 ```
 
 Authenticate a user and return a JWT token.
@@ -1051,8 +1065,8 @@ Not required
 _Body Parameters_
 | Name | Type | Required | Description |
 | -------- | ------ | -------- | ------------- |
-| username | string | Yes | User username |
-| password | string | Yes | User password |
+| email | string | Yes | User's email |
+| password | string | Yes | User's password |
 
 ---
 
@@ -1060,8 +1074,8 @@ _Example Request_
 
 ```bash
 POST /login
-JSON={
-  "username": "john_doe",
+json={
+  "email": "john@example.com",
   "password": "StrongPassword123"
 }
 ```
@@ -1107,8 +1121,9 @@ _Response Example_
 ```bash
 {
   "user": {
-    "id_user": 5,
-    "username": "john_doe",
+    "id": 5,
+    "name": "John Doe",
+    "email": "john@example.com",
     "role": "user"
   }
 }
@@ -1144,13 +1159,15 @@ _Response Example_
 {
 "user": [
 {
-"id_user": 1,
-"username": "admin",
+"id": 1,
+"name": "Admin",
+"email": "admin@example.com",
 "role": "admin"
 },
 {
-"id_user": 2,
-"username": "jhon doe",
+"id": 2,
+"name": "John Doe",
+"email": "john@example.com",
 "role": "user"
 }
 ]
@@ -1179,7 +1196,8 @@ _Header Parameters_
 _Body Parameters_
 | Name | Type | Required | Description |
 | -------- | ------ | -------- | --------------------- |
-| username | string | No | New username |
+| name | string | No | New full name |
+| email | string | No | New email |
 | password | string | No | New password |
 | new_role | string | No | New role (admin only) |
 
@@ -1190,7 +1208,7 @@ _Example Request_
 ```bash
 PUT /me
 Authorization: Bearer <jwt_token>
-json={"username":"Jane Doe"}
+json={"name": "John Doe", "email": "john_updated@example.com"}
 ```
 
 _Response Example_
